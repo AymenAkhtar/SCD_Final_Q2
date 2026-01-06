@@ -1,0 +1,15 @@
+# frontend-service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-service
+  namespace: 22I-2476-mern-app
+spec:
+  selector:
+    app: frontend
+  type: NodePort
+  ports:
+    - protocol: TCP
+      port: 8888 # Service port
+      targetPort: 8888 # Container port
+      nodePort: 30173 # External access port
